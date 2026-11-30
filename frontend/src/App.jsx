@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://localhost:8080/api/tasks";
+const API = "https://kanban-board-api-3vlq.onrender.com/api/tasks";
 
 const columns = [
   { status: "TODO", title: "To Do" },
