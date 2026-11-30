@@ -213,10 +213,18 @@ function App() {
                   >
                     <h3>{task.title}</h3>
 
-                    <small>
-                      Updated:{" "}
-                      {new Date(task.updatedAt).toLocaleString()}
-                    </small>
+                   <small>
+  Updated:{" "}
+  {new Date(task.updatedAt).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  })}
+</small>
 
                     <div className="card-actions">
                       {getMoves(task.status).map((move) => (

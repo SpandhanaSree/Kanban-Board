@@ -1,6 +1,7 @@
 
 package com.kanban_board.backend.service;
 
+import jakarta.annotation.PostConstruct;
 import com.kanban_board.backend.model.Task;
 import com.kanban_board.backend.model.TaskStatus;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,35 @@ public class TaskService {
             TaskStatus.IN_PROGRESS, Set.of(TaskStatus.TODO, TaskStatus.DONE),
             TaskStatus.DONE, Set.of(TaskStatus.IN_PROGRESS)
     );
+
+    // Add sample tasks when the application starts
+    @PostConstruct
+    public void loadSampleTasks() {
+
+        tasks.add(new Task(
+                nextId++,
+                "Complete Java OOP revision",
+                TaskStatus.TODO
+        ));
+
+        tasks.add(new Task(
+                nextId++,
+                "Practice React hooks",
+                TaskStatus.TODO
+        ));
+
+        tasks.add(new Task(
+                nextId++,
+                "Build a portfolio website",
+                TaskStatus.IN_PROGRESS
+        ));
+
+        tasks.add(new Task(
+                nextId++,
+                "Set up GitHub repository",
+                TaskStatus.DONE
+        ));
+    }
 
     // Get all tasks
     public List<Task> getAllTasks() {
