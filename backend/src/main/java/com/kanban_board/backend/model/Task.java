@@ -1,14 +1,14 @@
 
 package com.kanban_board.backend.model;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 public class Task {
 
     private Long id;
     private String title;
     private TaskStatus status;
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     public Task() {
     }
@@ -17,7 +17,7 @@ public class Task {
         this.id = id;
         this.title = title;
         this.status = status;
-        this.updatedAt = LocalDateTime.now();
+        this.updatedAt = Instant.now();
     }
 
     public Long getId() {
@@ -32,7 +32,7 @@ public class Task {
         return status;
     }
 
-    public LocalDateTime getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
@@ -46,6 +46,6 @@ public class Task {
 
     public void setStatus(TaskStatus status) {
         this.status = status;
-        this.updatedAt = LocalDateTime.now();
+        this.updatedAt = Instant.now();
     }
 }
